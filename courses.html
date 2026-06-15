@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог курсов</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Основные стили для отображения курсов в один ряд */
+    .course-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    
+    .course-card {
+      flex: 1 1 300px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      max-width: calc(33.333% - 20px);
+    }
+    
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    .course-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .course-card-content {
+      padding: 20px;
+    }
+    
+    .course-card h3 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+    
+    .course-card p {
+      color: #7f8c8d;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    
+    .btn:hover {
+      background: #2980b9;
+    }
+    
+    /* Адаптация для разных экранов */
+    @media (max-width: 900px) {
+      .course-card {
+        max-width: calc(50% - 20px);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .course-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Медицинские курсы</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="courses.html" class="active">Курсы</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="course-catalog">
+    <div class="container">
+      <h2>Каталог курсов</h2>
+      <div class="course-list">
+        <!-- Курс 1 - Основы хирургии -->
+        <div class="course-card" data-category="surgery" data-level="beginner">
+          <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Хирургия">
+          <div class="course-card-content">
+            <h3>Основы хирургии для начинающих</h3>
+            <p>Изучение базовых хирургических навыков и современных операционных техник для начинающих специалистов.</p>
+            <a href="course-details.html" class="btn">Подробнее</a>
+          </div>
+        </div>
+        
+        <!-- Курс 2 - Фармакология -->
+        <div class="course-card" data-category="pharmacology" data-level="beginner">
+          <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1438&q=80" alt="Фармакология">
+          <div class="course-card-content">
+            <h3>Фармакология для начинающих</h3>
+            <p>Основные принципы действия лекарственных средств, их классификация и применение.</p>
+            <a href="course-details2.html" class="btn">Подробнее</a>
+          </div>
+        </div>
+        
+        <!-- Курс 3 - Кардиология -->
+        <div class="course-card" data-category="cardiology" data-level="intermediate">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Кардиология">
+          <div class="course-card-content">
+            <h3>Современная кардиология</h3>
+            <p>Актуальные подходы к диагностике и лечению сердечно-сосудистых заболеваний.</p>
+            <a href="course-details3.html" class="btn">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-contacts">
+    <p>&copy; 2025 Медицинские курсы. Все права защищены.</p>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

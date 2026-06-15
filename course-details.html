@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Основы хирургии | Медицинские курсы</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Общие стили для страницы деталей курса */
+    .course-details {
+      padding: 40px 0;
+      background-color: #f8f9fa;
+    }
+    
+    .course-details .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+    
+    .course-image {
+      width: 100%;
+      max-width: 600px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 auto 25px;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .course-details h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-align: center;
+    }
+    
+    .course-details p {
+      color: #34495e;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+    
+    .course-details h3 {
+      color: #3498db;
+      margin: 30px 0 20px;
+      font-size: 22px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 8px;
+    }
+    
+    .course-details ul {
+      padding-left: 25px;
+      margin-bottom: 35px;
+    }
+    
+    .course-details li {
+      margin-bottom: 12px;
+      color: #34495e;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .signup-btn {
+      display: block;
+      width: 200px;
+      padding: 12px 0;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      text-align: center;
+      margin: 30px auto 0;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+    
+    .signup-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+    }
+    
+    @media (max-width: 600px) {
+      .course-details .container {
+        padding: 20px;
+      }
+      
+      .course-image {
+        height: 200px;
+      }
+      
+      .course-details h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Медицинские курсы</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="courses.html">Курсы</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="course-details">
+    <div class="container">
+      <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+           alt="Основы хирургии" 
+           class="course-image">
+      
+      <h2>Основы хирургии</h2>
+      <p>Этот курс предназначен для начинающих хирургов и студентов медицинских вузов, желающих освоить фундаментальные принципы хирургической практики. Программа сочетает теоретические знания с практическими навыками, основанными на современных клинических рекомендациях.</p>
+      
+      <h3>Программа курса</h3>
+      <ul>
+        <li><strong>Введение в хирургию:</strong> исторический обзор, основные принципы и этические аспекты</li>
+        <li><strong>Хирургический инструментарий:</strong> классификация, назначение и правильное использование</li>
+        <li><strong>Основы асептики и антисептики:</strong> современные стандарты инфекционной безопасности</li>
+        <li><strong>Базовые хирургические техники:</strong> наложение швов, дренирование, гемостаз</li>
+        <li><strong>Предоперационная подготовка:</strong> оценка рисков и планирование операций</li>
+        <li><strong>Практические занятия:</strong> отработка навыков на симуляторах и биологических моделях</li>
+      </ul>
+      
+      <a href="sign-up.html" class="btn signup-btn">Записаться на курс</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Медицинские курсы. Все права защищены.</p>
+    </div>
+  </footer>
+</body>
+</html>

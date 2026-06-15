@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_api_ключ&lang=ru_RU" type="text/javascript"></script>
+  <style>
+    .chat-container {
+      margin-top: 30px;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .chat-header {
+      background: #4a76a8;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+    }
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 15px;
+      background: #f9f9f9;
+    }
+    .message {
+      margin-bottom: 15px;
+      max-width: 80%;
+      padding: 10px 15px;
+      border-radius: 18px;
+      line-height: 1.4;
+    }
+    .user-message {
+      background: #e3f2fd;
+      margin-left: auto;
+      border-bottom-right-radius: 5px;
+    }
+    .bot-message {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-bottom-left-radius: 5px;
+    }
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+    }
+    #user-input {
+      flex-grow: 1;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      outline: none;
+    }
+    #send-button {
+      margin-left: 10px;
+      padding: 12px 20px;
+      background: #4a76a8;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .typing-indicator {
+      color: #666;
+      font-style: italic;
+      padding: 5px 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Медицинские курсы</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="courses.html">Курсы</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="contacts">
+    <div class="container">
+      <h2>Контакты</h2>
+      <p>Наш адрес: Казань, ул. Фучика, д. 82</p>
+      <a href="tel: +7 (929) 722-12-67">
+        <p class="WhatsApp">+7 (929) 722-12-67</p>
+      </a>
+      <a href="mailto:kamil.minnubaev@yandex.ru">
+        <p class="Email">kamil.minnubaev@yandex.ru</p>
+      </a>
+      <a href="https://vk.com/im/convo/168635341?entrypoint=list_all&rp=peer168635341">
+        <p class="VK">Связь с нами в ВК</p>
+      </a>
+      <div id="map" style="width: 100%; height: 400px;"></div>
+      
+      <!-- Чат-бот YandexGPT -->
+      <div class="chat-container">
+        <div class="chat-header">
+          Виртуальный помощник по медицинским курсам
+        </div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="bot-message message">
+            Здравствуйте! Я виртуальный помощник медицинских курсов. Чем могу помочь?
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Задайте ваш вопрос...">
+          <button id="send-button" onclick="sendToYandexGPT()">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Медицинские курсы. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    ymaps.ready(function () {
+      var map = new ymaps.Map('map', {
+        center: [55.760155, 49.234271],
+        zoom: 15
+      });
+
+      var placemark = new ymaps.Placemark([55.760155, 49.234271], {
+        hintContent: 'Медицинские курсы',
+        balloonContent: 'Наш офис'
+      });
+
+      map.geoObjects.add(placemark);
+    });
+
+    // Идентификатор ключа и API-ключ YandexGPT
+    const YANDEX_GPT_KEY_ID = "ajeb1aak2g36370h4fko";
+    const YANDEX_GPT_API_KEY = "AQVNywqVQUBmGcESPpgJSU_XjSrUau8YNW2QHZ1t";
+    
+    // Функция для отправки сообщения
+    async function sendToYandexGPT() {
+      const userInput = document.getElementById('user-input').value.trim();
+      const chatMessages = document.getElementById('chat-messages');
+      
+      if (!userInput) return;
+      
+      // Добавляем сообщение пользователя
+      chatMessages.innerHTML += `
+        <div class="message user-message">
+          ${userInput}
+        </div>
+      `;
+      
+      // Очищаем поле ввода
+      document.getElementById('user-input').value = '';
+      
+      // Показываем индикатор набора сообщения
+      const typingId = 'typing-' + Date.now();
+      chatMessages.innerHTML += `
+        <div id="${typingId}" class="typing-indicator">
+          Помощник печатает...
+        </div>
+      `;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      
+      try {
+        // Формируем запрос к YandexGPT API
+        const response = await fetch('https://llm.api.cloud.yandex.net/foundationModels/v1/completion', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Api-Key AQVNywqVQUBmGcESPpgJSU_XjSrUau8YNW2QHZ1t`,
+            'x-folder-id': 'ajeb1aak2g36370h4fko',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            modelUri: `gpt://b1g9fbumc53n3548iu01/yandex`,
+            completionOptions: {
+              stream: false,
+              temperature: 0.6,
+              maxTokens: 200
+            },
+            messages: [
+              {
+                role: "system",
+                text: "Ты - виртуальный помощник на сайте медицинских курсов. Отвечай вежливо и профессионально, предоставляя информацию о курсах, их стоимости, расписании и других деталях. Если вопрос не по теме, вежливо сообщи, что помогаешь только с вопросами о медицинских курсах. Отвечай кратко и по делу."
+              },
+              {
+                role: "user",
+                text: userInput
+              }
+            ]
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        // Удаляем индикатор набора
+        document.getElementById(typingId).remove();
+        
+        // Добавляем ответ от YandexGPT
+        if (data.result && data.result.alternatives && data.result.alternatives[0]) {
+          const botResponse = data.result.alternatives[0].message.text;
+          chatMessages.innerHTML += `
+            <div class="message bot-message">
+              ${botResponse}
+            </div>
+          `;
+        } else {
+          throw new Error("Неверный формат ответа от API");
+        }
+      } catch (error) {
+        alert(error)
+        console.error("Ошибка при обращении к YandexGPT:", error);
+        document.getElementById(typingId).remove();
+        chatMessages.innerHTML += `
+          <div class="message bot-message">
+            Извините, произошла ошибка при обработке вашего запроса. Пожалуйста, попробуйте позже.
+          </div>
+        `;
+      }
+      
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Обработка нажатия Enter
+    document.getElementById('user-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendToYandexGPT();
+      }
+    });
+  </script>
+</body>
+</html>
